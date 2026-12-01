@@ -60,6 +60,16 @@ class secondary extends core_secondary {
                 new \pix_icon('i/users', get_string('pools', 'local_entities'))
             );
         }
+        if (has_capability('local/entities:manageplanning', $context)) {
+            $this->add(
+                get_string('planning', 'local_entities'),
+                '/local/entities/planning.php',
+                \navigation_node::TYPE_CUSTOM,
+                'planning',
+                'planning',
+                new \pix_icon('i/calendar', get_string('planning', 'local_entities'))
+            );
+        }
         if ($canedit) {
             $this->add(
                 get_string('categories', 'local_entities'),

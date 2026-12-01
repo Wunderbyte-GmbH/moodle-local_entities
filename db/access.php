@@ -67,4 +67,13 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
+    // Set the planning period and the default daily limit: they apply to all persons, so planners set them, not each user.
+    'local/entities:manageplanning' => [
+        'riskbitmask' => RISK_CONFIG,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 ];
