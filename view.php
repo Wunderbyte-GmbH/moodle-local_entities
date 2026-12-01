@@ -25,6 +25,7 @@
 
 use local_entities\local\views\secondary;
 use local_entities\output\entity_view;
+
 // We even want to show entities when logged out!
 // phpcs:ignore moodle.Files.RequireLogin.Missing
 require_once(dirname(dirname(dirname(__FILE__))) . '/config.php');

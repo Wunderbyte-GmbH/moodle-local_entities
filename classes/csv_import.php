@@ -22,6 +22,7 @@
  * @copyright 2021 Wunderbyte GmbH
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace local_entities;
 
 use csv_import_reader;
@@ -30,6 +31,7 @@ use local_entities\customfield\entities_cf_helper;
 use local_entities\form\edit_dynamic_form;
 use moodle_exception;
 use stdClass;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;

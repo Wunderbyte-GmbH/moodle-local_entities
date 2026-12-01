@@ -306,7 +306,7 @@ function xmldb_local_entities_upgrade($oldversion) {
             $dbman->add_field($table, $field);
         }
 
-        // Kind of entity: 'location' (default) or 'equipment'.
+        // Kind of entity, either location (the default) or equipment.
         $field = new xmldb_field('entitytype', XMLDB_TYPE_CHAR, '20', null, null, null, 'location', 'capacitysource');
         if (!$dbman->field_exists($table, $field)) {
             $dbman->add_field($table, $field);

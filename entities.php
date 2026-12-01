@@ -21,6 +21,7 @@
  * @author     Thomas Winkler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 use local_entities\settings_manager;
 use local_entities\local\views\secondary;
 

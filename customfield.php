@@ -23,6 +23,7 @@
  */
 
 use local_entities\local\views\secondary;
+
 require_once('../../config.php');
 
 $id = optional_param('id', -1, PARAM_INT);
