@@ -11,6 +11,7 @@
 1. [Was ist das Entities-Plugin?](#1-was-ist-das-entities-plugin)
 2. [Installation](#2-installation)
 3. [Grundkonfiguration](#3-grundkonfiguration)
+   - [Planung (Planungszeitraum und Tageskontingent)](#31-planung-planungszeitraum-und-tageskontingent)
 4. [Berechtigungen](#4-berechtigungen)
 5. [Entities verwalten](#5-entities-verwalten)
    - [Entity erstellen](#51-entity-erstellen)
@@ -88,17 +89,27 @@ Die Einstellungen sind unter *Website-Administration → Lokale Plugins → Enti
 | **Bild anstatt Kalender anzeigen** | Zeigt bei allen Entities das Bild in Großdarstellung statt des Kalenders | ✗ |
 | **Filter: Namen von Sub-Entities verwenden** | Filter nutzen standardmäßig den Namen der Parent-Entity; mit dieser Option wird jede Sub-Entity einzeln im Filter angezeigt | ✗ |
 
+### 3.1 Planung (Planungszeitraum und Tageskontingent)
+
+Der Planungszeitraum (erster und letzter Tag) und das Standard-Tageskontingent (höchste Zahl an Prüfungsslots pro Tag für jede Entity ohne eigenes Kontingent) werden nicht in den Admin-Einstellungen gesetzt, sondern auf der Seite *Planung* des Plugins (`/local/entities/planning.php`, Reiter neben *Pools*). So können auch Manager:innen ohne Admin-Rechte planen. Dafür ist die Capability `local/entities:manageplanning` nötig (siehe Abschnitt 4).
+
+- Entweder beide Tage eingeben oder beide leer lassen (kein Planungszeitraum). Der letzte Tag darf nicht vor dem ersten liegen.
+- Personen und andere Nutzer:innen sehen und ändern auf der Abwesenheiten-Seite nur Tage innerhalb des Zeitraums. Wer die Abwesenheiten aller Entities verwalten darf, ist nicht begrenzt.
+- Tageskontingent leer oder 0 bedeutet keine Begrenzung. Eine Entity kann auf der Abwesenheiten-Seite ein eigenes Kontingent erhalten, das den Standard überschreibt.
+
 ---
 
 ## 4. Berechtigungen
 
-Das Plugin definiert drei Capabilities auf Systemebene:
+Das Plugin definiert diese Capabilities auf Systemebene:
 
 | Capability | Beschreibung | Standard |
 |---|---|---|
 | `local/entities:view` | Entity-Detailseiten ansehen | Alle Nutzer:innen |
 | `local/entities:edit` | Entities erstellen und bearbeiten | Manager:innen |
 | `local/entities:delete` | Entities löschen | Manager:innen |
+| `local/entities:manageunavailability` | Abwesenheiten aller Entities verwalten (Personen, Orte, Ausstattung), ohne Begrenzung auf den Planungszeitraum | Manager:innen |
+| `local/entities:manageplanning` | Planungszeitraum und Standard-Tageskontingent auf der Seite *Planung* festlegen | Manager:innen |
 
 Die Rechte können unter *Website-Administration → Nutzer → Rollen definieren* angepasst werden.
 
